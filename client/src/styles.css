@@ -1773,8 +1773,25 @@ textarea:focus-visible {
 .faq-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(420px, 1.1fr);
-  gap: 34px;
+  grid-template-areas: "heading phone" "faq form";
+  gap: 30px 34px;
   align-items: start;
+}
+
+.faq-heading { grid-area: heading; }
+.faq-grid > .accordion { grid-area: faq; margin-top: 0; }
+.faq-grid > .lead-form { grid-area: form; }
+.phone-consult { grid-area: phone; scroll-margin-top: 110px; min-width: 0; }
+.phone-consult-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.phone-consult-number { display: inline-flex; align-items: center; gap: 10px; font-size: clamp(26px, 2.5vw, 36px); font-weight: 800; color: var(--ink); }
+.phone-copy { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: #fff; cursor: pointer; }
+.phone-copy:hover { background: var(--sage); }
+.phone-copy:focus-visible, .phone-consult-number:focus-visible, .phone-consult:focus-visible { outline: 3px solid var(--cyan); outline-offset: 5px; }
+.phone-consult-description { margin: 10px 0 0; color: var(--muted); }
+.phone-copy-status { min-height: 1.5em; margin: 4px 0 0; font-size: 14px; }
+
+@media (max-width: 1100px) {
+  .faq-grid { grid-template-areas: "heading" "faq" "phone" "form"; }
 }
 
 .accordion {

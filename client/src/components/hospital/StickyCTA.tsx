@@ -1,5 +1,6 @@
 import { MessageCircle, PhoneCall } from "lucide-react";
 import { scrollToConsult } from "../../utils/scroll";
+import { CONSULT_PHONE_HREF, isMobileCallDevice, scrollToPhoneConsult } from "../../utils/phoneConsult";
 
 export function StickyCTA() {
   return (
@@ -8,7 +9,12 @@ export function StickyCTA() {
       <button type="button" onClick={scrollToConsult}>
         <MessageCircle size={17} /> 상담 신청
       </button>
-      <a href="tel:01055071460">
+      <a href={isMobileCallDevice() ? CONSULT_PHONE_HREF : "#phone-consult"} onClick={(event) => {
+        if (!isMobileCallDevice()) {
+          event.preventDefault();
+          scrollToPhoneConsult();
+        }
+      }}>
         <PhoneCall size={17} /> 전화 상담
       </a>
     </div>
